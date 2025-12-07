@@ -4,7 +4,7 @@ import java.util.*;
 public class Trie {
     private final TrieNode root = new TrieNode();
 
-    public void insert(String key, java.util.UUID livroID) {
+    public void insert(String key, java.util.UUID bookID) {
         TrieNode node = root;
         key = key.toLowerCase();
 
@@ -13,7 +13,7 @@ public class Trie {
         }
 
         node.isEndOfWord = true;
-        node.books.add(livroID);
+        node.books.add(bookID);
     }
 
     public List<UUID> search(String prefix) {
@@ -38,5 +38,40 @@ public class Trie {
             results.addAll(collect(child));
         }
         return results;
+    }
+
+    public boolean remove(String key, UUID bookID) {
+        TrieNode node = root;
+        key = key.toLowerCase();
+        Deque<TrieNode> stack = new ArrayDeque<>();
+        Deque<Character> chars = new ArrayDeque<>();
+
+        for (char ch : key.toCharArray()) {
+            stack.push(node);
+            chars.push(ch);
+            node = node.child.get(ch);
+            if (node == null) {
+                return false;
+            }
+        }
+
+        boolean removed = node.books.remove(bookID);
+        if (!removed) return false;
+
+        if (node.books.isEmpty()) {
+            node.isEndOfWord = false;
+        }
+
+        while (!stack.isEmpty()) {
+            TrieNode parent = stack.pop();
+            char ch = chars.pop();
+            if (node.child.isEmpty() && !node.isEndOfWord) {
+                parent.child.remove(ch);
+                node = parent;
+            } else {
+                break;
+            }
+        }
+        return true;
     }
 }
