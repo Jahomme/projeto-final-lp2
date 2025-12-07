@@ -58,6 +58,7 @@ public class LivroService {
 
 
     public void deletar(Livro livro){
+        trie.remove(livro.getTitulo(), livro.getId());
         repository.delete(livro);
     }
 
@@ -101,10 +102,18 @@ public class LivroService {
 
     public void atualizar(Livro livro) {
         if(livro.getId() == null){
-            throw new IllegalArgumentException("Para atualizar, é necessário que o livro já esteja salvo no sistema!");
+            throw new IllegalArgumentException ("Para atualizar, é necessário que o livro já esteja salvo no sistema!");
         }
 
         validator.validar(livro);
+
+        repository.findById(livro.getId()).ifPresent(existing -> {
+            if (!existing.getTitulo().equalsIgnoreCase(livro.getTitulo())) {
+                trie.remove(existing.getTitulo(), livro.getId());
+                trie.insert(livro.getTitulo(), livro.getId());
+            }
+        });
+
         repository.save(livro);
 
     }

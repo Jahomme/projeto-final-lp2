@@ -19,7 +19,9 @@ import br.universidade.libraryapi.model.Livro;
 import br.universidade.libraryapi.service.LivroService;
 
 
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 
 @RestController
@@ -140,4 +142,19 @@ public class LivroController implements GenericController {
                 }).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
+
+    @GetMapping("prefixo")
+    @PreAuthorize("hasAnyRole('OPERADOR', 'GERENTE')")
+    @Operation(summary = "Buscar por prefixo", description = "Busca livros cujo título inicia com o prefixo informado.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Sucesso."),
+    })
+    public ResponseEntity<List<ResultadoPesquisaLivroDTO>> buscarPorPrefixo(
+            @RequestParam("prefixo") String prefixo
+    ){
+        List<Livro> livros = service.buscarPorPrefixo(prefixo);
+        List<ResultadoPesquisaLivroDTO> dtos = livros.stream().map(mapper::toDTO).collect(Collectors.toList());
+
+        return ResponseEntity.ok(dtos);
+    }
 }
