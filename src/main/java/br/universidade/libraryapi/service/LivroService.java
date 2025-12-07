@@ -1,5 +1,7 @@
 package br.universidade.libraryapi.service;
 
+import br.universidade.libraryapi.trie.Trie;
+import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -14,6 +16,7 @@ import br.universidade.libraryapi.repository.specs.LivroSpecs;
 import br.universidade.libraryapi.security.SecurityService;
 import br.universidade.libraryapi.validator.LivroValidator;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -21,20 +24,38 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class LivroService {
 
+    private final Trie trie = new Trie();
     private final LivroRepository repository;
     private final LivroValidator validator;
     private final SecurityService securityService;
+
+    @PostConstruct
+    public void init() {
+        repository.findAll().forEach(livro ->
+                trie.insert(livro.getTitulo(), livro.getId())
+        );
+    }
 
     public Livro salvar(Livro livro){
         validator.validar(livro);
         Usuario usuarioLogado = securityService.obterUsuarioLogado();
         livro.setUsuario(usuarioLogado);
-        return repository.save(livro);
+        Livro salvo =  repository.save(livro);
+        trie.insert(salvo.getTitulo(), salvo.getId());
+
+        return salvo;
     }
 
     public Optional<Livro> obterPorId(UUID id){
         return repository.findById(id);
     }
+
+    public List<Livro> buscarPorPrefixo(String prefixo) {
+        List<UUID> ids = trie.search(prefixo);
+
+        return repository.findAllById(ids);
+    }
+
 
     public void deletar(Livro livro){
         repository.delete(livro);
@@ -85,5 +106,6 @@ public class LivroService {
 
         validator.validar(livro);
         repository.save(livro);
+
     }
 }
