@@ -1,6 +1,9 @@
 package br.universidade.libraryapi.trie;
+import br.universidade.libraryapi.annotations.InfoAutor;
+
 import java.util.*;
 
+@InfoAutor(nomes = {"Guilherme Higino"}, data = "07/12/2025")
 public class Trie {
     private final TrieNode root = new TrieNode();
 

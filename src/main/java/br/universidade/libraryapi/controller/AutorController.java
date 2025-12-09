@@ -1,5 +1,6 @@
 package br.universidade.libraryapi.controller;
 
+import br.universidade.libraryapi.annotations.InfoAutor;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -27,6 +28,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @Tag(name = "Autores")
 @Slf4j
+@InfoAutor(nomes = {"Guilherme Higino", "Jadilson igor", "Justo Fernandes", "Mauricio Pires"}, data = "05/12/2025")
 public class AutorController implements GenericController {
 
     private final AutorService autorService;
