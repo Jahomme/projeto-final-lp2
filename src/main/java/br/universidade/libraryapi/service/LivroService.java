@@ -3,6 +3,8 @@ package br.universidade.libraryapi.service;
 import br.universidade.libraryapi.trie.Trie;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -29,7 +31,7 @@ public class LivroService {
     private final LivroValidator validator;
     private final SecurityService securityService;
 
-    @PostConstruct
+    @EventListener(ApplicationReadyEvent.class)
     public void init() {
         repository.findAll().forEach(livro ->
                 trie.insert(livro.getTitulo(), livro.getId())

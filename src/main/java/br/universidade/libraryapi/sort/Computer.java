@@ -1,11 +1,13 @@
 package br.universidade.libraryapi.sort;
 
+import br.universidade.libraryapi.annotations.InfoAutor;
 import org.springframework.stereotype.Component;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
 @Component
+@InfoAutor(nomes = {"Justo Fernandes"}, data = "08/12/2025")
 public class Computer<T> {
 
     public void baguncar(List<T> lista) {

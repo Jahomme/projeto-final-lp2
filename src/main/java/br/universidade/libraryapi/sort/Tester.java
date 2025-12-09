@@ -1,6 +1,6 @@
 package br.universidade.libraryapi.sort;
 
-//PODE EXXXCLUIR DEPOIS SO P TESTAR
+import br.universidade.libraryapi.annotations.InfoAutor;
 import br.universidade.libraryapi.model.Livro;
 import br.universidade.libraryapi.repository.LivroRepository;
 
@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
+@InfoAutor(nomes = {"Justo Fernandes"}, data = "08/12/2025")
 public class Tester implements CommandLineRunner {
 
     @Autowired
@@ -21,7 +22,9 @@ public class Tester implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        System.out.println("INICIANDO DEMONSTRAÇÃO");
+        System.out.println("========================================");
+        System.out.println("    DEMONSTAÇÃO HEAPSORT     ");
+        System.out.println("========================================");
 
         // 1. Busca dados do banco
         List<Livro> livros = repository.findAll();

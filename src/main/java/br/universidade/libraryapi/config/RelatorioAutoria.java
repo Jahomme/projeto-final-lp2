@@ -3,6 +3,8 @@ package br.universidade.libraryapi.config;
 import br.universidade.libraryapi.annotations.InfoAutor;
 import br.universidade.libraryapi.controller.AutorController;
 import br.universidade.libraryapi.controller.LivroController;
+import br.universidade.libraryapi.sort.Computer;
+import br.universidade.libraryapi.sort.Tester;
 import br.universidade.libraryapi.trie.Trie;
 import br.universidade.libraryapi.trie.TrieNode;
 import org.springframework.boot.CommandLineRunner;
@@ -22,7 +24,9 @@ public class RelatorioAutoria implements CommandLineRunner {
                 TrieNode.class,
                 Trie.class,
                 AutorController.class,
-                LivroController.class
+                LivroController.class,
+                Computer.class,
+                Tester.class
         );
 
         for (Class<?> classe : classesParaVerificar) {
