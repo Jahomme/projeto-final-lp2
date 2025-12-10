@@ -5,7 +5,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?style=for-the-badge&logo=postgresql)
 ![Docker](https://img.shields.io/badge/Docker-Available-2496ED?style=for-the-badge&logo=docker)
 
-Uma API REST completa para gerenciamento de bibliotecas, permitindo controle de livros, autores, empréstimos e usuários. O projeto utiliza práticas modernas de desenvolvimento como **OAuth2**, **Flyway Migrations**, **MapStruct** e arquitetura em camadas.
+Uma API REST completa para gerenciamento de bibliotecas, permitindo controle de livros, autores e usuários. O projeto utiliza práticas modernas de desenvolvimento como **OAuth2**, **Flyway Migrations**, **MapStruct** e arquitetura em camadas.
 
 ---
 
@@ -41,3 +41,25 @@ O projeto utiliza Docker para facilitar a configuração do banco de dados.
 
 ```bash
 docker compose up -d
+```
+
+## 🌱 Seed Automático no banco de dados
+
+O projeto possui a configuração para gerar um seed automático de dados para fazer testes iniciais. 
+Dentre eles são criados livros, autores e usuários base para testar o sistema.
+
+## ⚙️ Autenticação
+
+O projeto possui configurado o Spring Security, utilizando de forma mista o basic auth e oauth2. 
+Para iniciar os testes, de forma rápida, basta utilizar os logins 
+
+```bash
+"gerente" ou "operador"
+```
+no basic 
+auth com a senha 
+```bash
+"12345678"
+``` 
+Caso deseje testar o oauth2, basta criar um client
+e gerar um token de autenticação.
