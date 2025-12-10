@@ -1,4 +1,4 @@
-# 📚 Library API
+# 📚 Library API - Projeto da Final Disciplina: Linguagem de Programação 2 - T05
 
 ![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=java)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.3.4-brightgreen?style=for-the-badge&logo=spring)
@@ -6,6 +6,16 @@
 ![Docker](https://img.shields.io/badge/Docker-Available-2496ED?style=for-the-badge&logo=docker)
 
 Uma API REST completa para gerenciamento de bibliotecas, permitindo controle de livros, autores e usuários. O projeto utiliza práticas modernas de desenvolvimento como **OAuth2**, **Flyway Migrations**, **MapStruct** e arquitetura em camadas.
+
+
+---
+
+## Integrantes do grupo:
+
+- GUILHERME HIGINO DE ARAÚJO SILVA 
+- JADILSON IGOR DE CAMPOS LOPES
+- JUSTO FERNANDES DE OLIVEIRA NETO
+- MAURÍCIO COSTA PIRES
 
 ---
 
@@ -42,11 +52,14 @@ O projeto utiliza Docker para facilitar a configuração do banco de dados.
 ```bash
 docker compose up -d
 ```
+---
 
 ## 🌱 Seed Automático no banco de dados
 
 O projeto possui a configuração para gerar um seed automático de dados para fazer testes iniciais. 
 Dentre eles são criados livros, autores e usuários base para testar o sistema.
+
+---
 
 ## ⚙️ Autenticação
 
@@ -57,7 +70,7 @@ Para iniciar os testes, de forma rápida, basta utilizar os logins
 "gerente" ou "operador"
 ```
 no basic 
-auth com a senha 
+auth, com a senha (igual para ambos) 
 ```bash
 "12345678"
 ``` 
